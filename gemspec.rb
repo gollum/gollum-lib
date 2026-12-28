@@ -22,12 +22,12 @@ def specification(version, default_adapter, platform = nil)
 
     s.add_dependency *default_adapter
     s.add_dependency 'ostruct', '~> 0.6'
-    s.add_dependency 'rouge', '~> 3.1'
-    s.add_dependency 'nokogiri', '~> 1.8'
-    s.add_dependency 'loofah', '~> 2.3'
-    s.add_dependency 'github-markup', '~> 4.0'
-    s.add_dependency 'gemojione', '~> 4.1'
-    s.add_dependency 'twitter-text', '1.14.7'
+    s.add_dependency 'rouge', '~> 5.1'
+    s.add_dependency 'nokogiri', '~> 1.9'
+    s.add_dependency 'loofah', '~> 2.25'
+    s.add_dependency 'github-markup', '~> 6.1'
+    s.add_dependency 'gemojione', '~> 4.3'
+    s.add_dependency 'twitter-text', '3.1'
 
     s.add_development_dependency 'org-ruby', '~> 0.9.9'
     s.add_development_dependency 'kramdown', '~> 2.3'
