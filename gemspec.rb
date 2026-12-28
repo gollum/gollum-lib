@@ -48,6 +48,7 @@ def specification(version, default_adapter, platform = nil)
     s.add_development_dependency 'nokogiri-diff', '~> 0.2.0'
     s.add_development_dependency 'guard', '~> 2.16'
     s.add_development_dependency 'guard-minitest', '~> 2.4'
+    s.add_development_dependency 'twitter-text', '~> 1.14.7'
     s.add_development_dependency 'twitter_cldr', '~> 6.4'
 
     # = MANIFEST =
