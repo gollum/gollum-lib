@@ -25,7 +25,7 @@ def specification(version, default_adapter, platform = nil)
     s.add_dependency 'rouge', '~> 5.1'
     s.add_dependency 'nokogiri', '~> 1.9'
     s.add_dependency 'loofah', '~> 2.25'
-    s.add_dependency 'github-markup', '~> 6.1'
+    s.add_dependency 'github-markup', '~> 5.0'
     s.add_dependency 'gemojione', '~> 4.3'
     s.add_dependency 'twitter-text', '1.14.7'
 
