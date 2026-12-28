@@ -27,7 +27,6 @@ def specification(version, default_adapter, platform = nil)
     s.add_dependency 'loofah', '~> 2.25'
     s.add_dependency 'github-markup', '~> 5.0'
     s.add_dependency 'gemojione', '~> 4.3'
-    s.add_dependency 'twitter-text', '1.14.7'
 
     s.add_development_dependency 'org-ruby', '~> 0.9.9'
     s.add_development_dependency 'kramdown', '~> 2.3'
@@ -49,6 +48,7 @@ def specification(version, default_adapter, platform = nil)
     s.add_development_dependency 'nokogiri-diff', '~> 0.2.0'
     s.add_development_dependency 'guard', '~> 2.16'
     s.add_development_dependency 'guard-minitest', '~> 2.4'
+    s.add_development_dependency 'twitter-text', '~> 1.14.7'
     s.add_development_dependency 'twitter_cldr', '~> 6.4'
 
     # = MANIFEST =
