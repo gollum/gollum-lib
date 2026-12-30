@@ -51,16 +51,15 @@ def bump_version
   new_version
 end
 
-def gemspec_file
-  "gemspec.rb"
+def gemspec
+  "gollum-lib.gemspec"
 end
 
-def gemspecs
-  ["#{name}.gemspec", "#{name}_java.gemspec"]
-end
-
-def gem_files
-  ["#{name}-#{version}.gem", "#{name}-#{version}-java.gem"]
+def gem_platforms
+  {
+    '': "#{name}-#{version}.gem",
+    "java": "#{name}-#{version}-java.gem"
+  }
 end
 
 def replace_header(head, header_name)
@@ -129,8 +128,9 @@ task :release => :build do
   sh "git tag v#{version} -m 'Release v#{version}'"
   sh "git push origin master"
   sh "git push origin v#{version}"
-  sh "gem push pkg/#{name}-#{version}.gem"
-  sh "gem push pkg/#{name}-#{version}-java.gem"
+  gem_platforms.each do |_k, gem|
+    sh "gem push pkg/#{gem}"
+  end
 end
 
 desc 'Publish to rubygems. Same as release'
@@ -139,18 +139,16 @@ task :publish => :release
 desc 'Build gem'
 task :build => :gemspec do
   sh "mkdir -p pkg"
-  gemspecs.each do |gemspec|
-    sh "gem build #{gemspec}"
-  end
-  gem_files.each do |gem_file|
-    sh "mv #{gem_file} pkg"
+  gem_platforms.each do |platform, gem|
+    sh "GEM_PLATFORM='#{platform}' gem build #{gemspec}"
+    sh "mv #{gem} pkg"
   end
 end
 
 desc 'Update gemspec'
 task :gemspec => :validate do
   # read spec file and split out manifest section
-  spec = File.read(gemspec_file)
+  spec = File.read(gemspec)
   head, manifest, tail = spec.split("  # = MANIFEST =\n")
 
   # replace name and version
@@ -169,8 +167,8 @@ task :gemspec => :validate do
   # piece file back together and write
   manifest = "  s.files = %w[\n#{files}\n  ]\n"
   spec = [head, manifest, tail].join("  # = MANIFEST =\n")
-  File.open(gemspec_file, 'w') { |io| io.write(spec) }
-  puts "Updated #{gemspec_file}"
+  File.open(gemspec, 'w') { |io| io.write(spec) }
+  puts "Updated #{gemspec}"
 end
 
 desc 'Validate lib files and version file'
