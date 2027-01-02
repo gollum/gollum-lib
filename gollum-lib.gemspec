@@ -38,7 +38,7 @@ Gem::Specification.new do |s|
   s.add_dependency 'gemojione', '~> 4.3'
   s.add_dependency 'twitter-text', '1.14.7'
 
-  s.add_development_dependency 'org-ruby', '~> 0.9.9'
+  s.add_development_dependency 'org-ruby', '~> 0.10.1'
   s.add_development_dependency 'kramdown', '~> 2.3'
   s.add_development_dependency 'kramdown-parser-gfm', '~> 1.1.0'
   s.add_development_dependency 'RedCloth', '~> 4.2.9'
