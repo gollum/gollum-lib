@@ -41,7 +41,7 @@ Gem::Specification.new do |s|
   s.add_development_dependency 'org-ruby', '~> 0.10.1'
   s.add_development_dependency 'kramdown', '~> 2.3'
   s.add_development_dependency 'kramdown-parser-gfm', '~> 1.1.0'
-  s.add_development_dependency 'RedCloth', '~> 4.2.9'
+  s.add_development_dependency 'RedCloth', '~> 4.4.0'
   s.add_development_dependency 'mocha', '~> 4.0'
   s.add_development_dependency 'shoulda', '~> 4.0'
   s.add_development_dependency 'wikicloth', '~> 0.8.3'
